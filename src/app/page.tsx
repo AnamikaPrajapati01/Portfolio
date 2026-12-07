@@ -1,4 +1,3 @@
-import CustomCursor from "./components/CustomCursor"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import Hero from "./sections/Hero"
@@ -14,8 +13,6 @@ import Experience from "./sections/Experience"
 export default function Home() {
   return (
     <>
-      <div className="noise-overlay" />
-      <CustomCursor />
       <Navbar />
       <main>
         <Hero />

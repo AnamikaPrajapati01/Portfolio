@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Outfit, Space_Grotesk } from "next/font/google"
+import { Fraunces, Outfit } from "next/font/google"
 import "./globals.css"
 
 const outfit = Outfit({
@@ -8,9 +8,10 @@ const outfit = Outfit({
   display: "swap",
 })
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 })
 
@@ -62,14 +63,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${spaceGrotesk.variable} scroll-smooth`}>
+    <html lang="en" className={`${outfit.variable} ${fraunces.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased font-sans">{children}</body>
+      <body className="bg-paper font-sans text-ink antialiased">{children}</body>
     </html>
   )
 }

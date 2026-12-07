@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react"
+import { Menu, X } from "lucide-react"
 
 const links = [
   { href: "#about", label: "About" },
@@ -10,117 +10,113 @@ const links = [
   { href: "#education", label: "Education" },
   { href: "#certificates", label: "Certificates" },
   { href: "#experience", label: "Experience" },
-];
+]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const handleScroll = () => setScrolled(window.scrollY > 8)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
-  // Smooth scroll helper
-  const scrollToSection = (id: string) => {
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false)
     }
-  };
 
-  const handleClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    scrollToSection(href);
-  };
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [mobileOpen])
+
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault()
+    setMobileOpen(false)
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" })
+  }
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 glass-strong border-b border-white/5 transition-colors ${
-        scrolled ? "bg-[#0a0a0a]/80" : ""
+    <>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        mobileOpen ? "border-line bg-paper" : scrolled ? "border-line bg-paper/95" : "border-transparent bg-paper/90"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-        {/* LOGO -> HERO SECTION */}
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <a
           href="#home"
-          onClick={(e) => handleClick(e, "#home")}
-          className="text-2xl font-bold font-mono tracking-tighter"
+          onClick={(event) => handleClick(event, "#home")}
+          className="font-serif text-xl tracking-tight text-ink"
         >
-          <span className="text-gradient cursor-pointer">&lt;AP/&gt;</span>
+          Anamika Prajapati
         </a>
 
-        {/* DESKTOP LINKS */}
-        <div className="hidden md:flex items-center gap-8 font-mono text-sm">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
-              className="link-underline hover:text-accent transition-colors"
+              onClick={(event) => handleClick(event, link.href)}
+              className="text-sm text-ink/80 transition-colors hover:text-accent"
             >
               {link.label}
             </a>
           ))}
-
           <a
             href="#contact"
-            onClick={(e) => handleClick(e, "#contact")}
-            className="px-6 py-2 bg-accent text-white rounded-full font-semibold hover:shadow-lg hover:shadow-accent/30 transition-all"
+            onClick={(event) => handleClick(event, "#contact")}
+            className="btn-fill px-5 py-2.5"
           >
-            Let&apos;s Talk
+            Contact Me
           </a>
-        </div>
+        </nav>
 
-        {/* MOBILE MENU BUTTON */}
         <button
-          className="md:hidden text-white p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center text-ink xl:hidden"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMobileOpen((open) => !open)}
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
+    </header>
 
-      {/* MOBILE MENU */}
-      <div
-        className={`fixed top-0 right-0 w-80 h-full bg-[#1a1a2e] z-50 p-8 md:hidden transition-transform duration-300 ${
-          mobileOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <button
-          className="absolute top-6 right-6 text-white"
-          onClick={() => setMobileOpen(false)}
-        >
-          <X className="w-6 h-6" />
-        </button>
-
-        <div className="flex flex-col gap-6 mt-16 font-mono">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleClick(e, link.href)}
-              className="text-xl hover:text-accent transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-
+    <div
+      id="mobile-menu"
+      className={`fixed inset-0 z-40 bg-paper pt-[4.5rem] xl:hidden ${mobileOpen ? "block" : "hidden"}`}
+    >
+      <nav className="shell flex h-full flex-col gap-1 overflow-y-auto py-6" aria-label="Mobile">
+        {links.map((link) => (
           <a
-            href="#contact"
-            onClick={(e) => handleClick(e, "#contact")}
-            className="text-xl text-accent"
+            key={link.href}
+            href={link.href}
+            onClick={(event) => handleClick(event, link.href)}
+            className="border-b border-line py-4 font-serif text-3xl text-ink"
           >
-            Contact
+            {link.label}
           </a>
-        </div>
-      </div>
-    </nav>
-  );
+        ))}
+        <a
+          href="#contact"
+          onClick={(event) => handleClick(event, "#contact")}
+          className="btn-fill mt-8 w-full"
+        >
+          Contact Me
+        </a>
+      </nav>
+    </div>
+    </>
+  )
 }

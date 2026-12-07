@@ -9,23 +9,21 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-outfit)", "sans-serif"],
-        mono: ["var(--font-space-grotesk)", "monospace"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       colors: {
-        accent: "#e94560",
-        sage: "#a8dadc",
-        coral: "#f4a261",
-        gold: "#e9c46a",
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        "spin-slow": "spin 12s linear infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-20px)" },
+        paper: "#f7f3ec",
+        sand: "#efe6d8",
+        ink: "#1b1614",
+        muted: "#4e4740",
+        line: "#d9d0c2",
+        accent: {
+          DEFAULT: "#8c2f2f",
+          dark: "#6f2222",
         },
+      },
+      maxWidth: {
+        shell: "1240px",
       },
     },
   },

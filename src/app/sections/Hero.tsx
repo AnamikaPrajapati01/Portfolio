@@ -1,191 +1,166 @@
-"use client";
+"use client"
 
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react"
+import { motion } from "framer-motion"
 
-const phrases = [
-  "Full Stack Developer",
-  "Mern Stack Developer",
-  // "AI Integration Specialist",
-  "IoT Enthusiast",
-];
+const phrases = ["Full Stack Developer", "Mern Stack Developer", "IoT Enthusiast"]
 
 function Typewriter() {
-  const [text, setText] = useState("");
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [text, setText] = useState("")
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
-    const current = phrases[phraseIndex];
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const apply = () => setReduced(media.matches)
+    apply()
+    media.addEventListener("change", apply)
+    return () => media.removeEventListener("change", apply)
+  }, [])
+
+  useEffect(() => {
+    if (reduced) {
+      setText(phrases[0])
+      return
+    }
+
+    const current = phrases[phraseIndex]
     const timeout = setTimeout(
       () => {
         if (isDeleting) {
-          setText(current.substring(0, text.length - 1));
+          setText(current.substring(0, text.length - 1))
           if (text.length === 1) {
-            setIsDeleting(false);
-            setPhraseIndex((i) => (i + 1) % phrases.length);
+            setIsDeleting(false)
+            setPhraseIndex((index) => (index + 1) % phrases.length)
           }
         } else {
-          setText(current.substring(0, text.length + 1));
-          if (text.length === current.length - 1) setIsDeleting(true);
+          setText(current.substring(0, text.length + 1))
+          if (text.length === current.length - 1) setIsDeleting(true)
         }
       },
       isDeleting ? 50 : text.length === current.length - 1 ? 2000 : 100,
-    );
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, phraseIndex]);
+    )
+
+    return () => clearTimeout(timeout)
+  }, [text, isDeleting, phraseIndex, reduced])
 
   return (
-    <span className="text-xl md:text-2xl font-mono text-sage">
+    <p className="min-h-8 max-w-xl font-serif text-2xl italic leading-snug text-accent" aria-live="polite">
       {text}
-      <span className="animate-pulse">|</span>
-    </span>
-  );
+      <span className="ml-1 inline-block h-[0.85em] w-px translate-y-[2px] bg-accent align-middle motion-safe:animate-pulse" />
+    </p>
+  )
 }
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg"
-    >
-      <div className="absolute top-[10%] left-[10%] w-[300px] h-[300px] bg-accent rounded-full blur-[80px] opacity-40 animate-float" />
-      <div
-        className="absolute top-[60%] right-[10%] w-[400px] h-[400px] bg-[#457b9d] rounded-full blur-[80px] opacity-40 animate-float"
-        style={{ animationDelay: "2s" }}
-      />
-      <div
-        className="absolute bottom-[10%] left-[40%] w-[250px] h-[250px] bg-coral rounded-full blur-[80px] opacity-40 animate-float"
-        style={{ animationDelay: "4s" }}
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-12 items-center">
+    <section id="home" className="bg-paper pb-20 pt-28 md:pb-28 md:pt-32 lg:min-h-screen lg:pb-16">
+      <div className="shell grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-8"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-mono text-accent">
-            <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />{" "}
+          <p className="inline-flex items-center gap-2.5 text-sm text-muted">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             Available for opportunities
-          </div>
+          </p>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight">
-            <span className="block text-white/60 text-2xl md:text-3xl font-mono mb-4 font-normal">
+          <h1 className="mt-6 font-serif text-[2.75rem] font-medium leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl xl:text-[5.15rem]">
+            <span className="mb-3 block font-sans text-lg font-normal tracking-normal text-muted md:text-xl">
               Hi, I&apos;m
             </span>
-            <span className="block text-gradient text-3d">Anamika</span>
-            <span className="block text-gradient text-3d">Prajapati</span>
+            <span className="block">Anamika</span>
+            <span className="block">Prajapati</span>
           </h1>
 
-          <div className="h-8">
+          <div className="mt-6">
             <Typewriter />
           </div>
 
-          <p className="text-lg text-white/60 max-w-lg leading-relaxed">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Crafting digital experiences with code and creativity. Full Stack
-            Developer specializing in modern web technologies,
-            and IoT systems.
+            Developer specializing in modern web technologies, and IoT systems.
           </p>
 
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              className="px-8 py-4 bg-accent text-white rounded-full font-semibold hover:shadow-xl hover:shadow-accent/30 transition-all flex items-center gap-2 group"
-            >
-              View My Work{" "}
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" className="btn-fill">
+              View My Work
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a href="#contact" className="btn-line">
+              Contact Me
             </a>
             <a
               href="/Anamika_Prajapati.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 glass rounded-full font-semibold hover:border-accent/50 transition-all"
+              className="btn-line"
             >
               View CV
             </a>
           </div>
 
-          <div className="flex gap-6 pt-4">
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             <a
-              href="https://github.com"
+              href="https://github.com/AnamikaPrajapati01"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/40 hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-ink/75 transition-colors hover:text-accent"
             >
-              <Github className="w-6 h-6" />
+              <Github className="h-4 w-4" />
+              GitHub
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/anamika-prajapati-989007321/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/40 hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-ink/75 transition-colors hover:text-accent"
             >
-              <Linkedin className="w-6 h-6" />
+              <Linkedin className="h-4 w-4" />
+              LinkedIn
             </a>
             <a
               href="mailto:subiprajapati5@gmail.com"
-              className="text-white/40 hover:text-accent transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-ink/75 transition-colors hover:text-accent"
             >
-              <Mail className="w-6 h-6" />
+              <Mail className="h-4 w-4" />
+              Email
             </a>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="relative hidden md:block"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
         >
-          <div className="relative w-full aspect-square max-w-md mx-auto">
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-coral/20 rounded-full animate-spin-slow" />
-            <div className="absolute inset-4 glass-strong rounded-full overflow-hidden">
-              <img
+          <div className="relative mx-auto w-full max-w-md lg:ml-auto lg:max-w-none">
+            <div
+              className="absolute -right-2 -top-3 h-[86%] w-[78%] bg-accent md:-right-4 md:-top-5"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+              <Image
                 src="/anamika.jpeg"
                 alt="Anamika Prajapati — Full Stack Developer based in Kathmandu, Nepal"
-                className="w-full h-full object-cover object-center"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 38vw"
+                className="object-cover object-[center_18%]"
               />
             </div>
-            <motion.div
-              className="absolute inset-0"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            >
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 w-8 h-8 bg-accent rounded-full shadow-lg shadow-accent/50" />
-            </motion.div>
-            <motion.div
-              className="absolute inset-0"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            >
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-4 w-6 h-6 bg-coral rounded-full shadow-lg shadow-coral/50" />
-            </motion.div>
+            <p className="mt-4 text-right text-sm uppercase tracking-[0.16em] text-muted">
+              Kathmandu, Nepal
+            </p>
           </div>
         </motion.div>
       </div>
-
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <svg
-          className="w-6 h-6 text-white/30"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          />
-        </svg>
-      </motion.div>
     </section>
-  );
+  )
 }
