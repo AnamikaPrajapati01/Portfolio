@@ -47,68 +47,70 @@ export default function Projects() {
           </h2>
         </RevealOnScroll>
 
-        <div className="mt-12 md:mt-16">
-          {projects.map((project, index) => {
-            const imageFirst = index % 2 === 0
-            return (
-              <RevealOnScroll key={project.title}>
-                <article className="grid items-center gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-14">
-                  <div className={`lg:col-span-7 ${imageFirst ? "" : "lg:order-2"}`}>
-                    <div className="group relative aspect-[16/10] overflow-hidden bg-sand">
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} — ${project.category} project by Anamika Prajapati`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
+        <div className="mt-10 border-t border-line md:mt-14">
+          {projects.map((project, index) => (
+            <RevealOnScroll key={project.title}>
+              <article className="grid items-center gap-5 border-b border-line py-7 sm:grid-cols-12 sm:gap-8 md:py-8">
+                <div className="sm:col-span-5">
+                  <div className="group relative aspect-[16/10] overflow-hidden bg-sand">
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} — ${project.category} project by Anamika Prajapati`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 40vw"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
                   </div>
+                </div>
 
-                  <div className={`lg:col-span-5 ${imageFirst ? "" : "lg:order-1"}`}>
-                    <p className="text-sm uppercase tracking-[0.16em] text-accent">
-                      {String(index + 1).padStart(2, "0")} — {project.category}
-                    </p>
-                    <h3 className="mt-3 font-serif text-4xl text-ink md:text-5xl">{project.title}</h3>
-                    <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
-                      {project.description}
-                    </p>
-                    <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-                      {project.tags.map((tag) => (
-                        <li key={tag} className="text-sm text-ink/75">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      {project.liveDemo ? (
-                        <a
-                          href={project.liveDemo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 border-b border-accent/40 pb-0.5 text-sm font-medium text-accent transition-colors hover:border-accent"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                          Live Demo
-                        </a>
-                      ) : (
-                        <span className="text-sm text-muted">Coming Soon</span>
-                      )}
+                <div className="sm:col-span-7">
+                  <p className="text-sm uppercase tracking-[0.16em] text-accent">
+                    {String(index + 1).padStart(2, "0")} — {project.category}
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl text-ink">{project.title}</h3>
+                  <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+                    {project.tags.map((tag, tagIndex) => (
+                      <li key={tag} className="text-sm text-ink/70">
+                        {tag}
+                        {tagIndex < project.tags.length - 1 && (
+                          <span className="ml-3 text-ink/30" aria-hidden="true">
+                            /
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {project.liveDemo ? (
                       <a
-                        href={project.github}
+                        href={project.liveDemo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border-b border-ink/20 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                        className="inline-flex items-center gap-2 border-b border-accent/40 pb-0.5 text-sm font-medium text-accent transition-colors hover:border-accent"
                       >
-                        <Github className="h-4 w-4" />
-                        Source
+                        <ExternalLink className="h-4 w-4" />
+                        Live Demo
                       </a>
-                    </div>
+                    ) : (
+                      <span className="text-sm text-muted">Coming Soon</span>
+                    )}
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border-b border-ink/20 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <Github className="h-4 w-4" />
+                      Source
+                    </a>
                   </div>
-                </article>
-              </RevealOnScroll>
-            )
-          })}
+                </div>
+              </article>
+            </RevealOnScroll>
+          ))}
         </div>
       </div>
     </section>
