@@ -47,8 +47,8 @@ export default function Navbar() {
   return (
     <>
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        mobileOpen ? "border-line bg-paper" : scrolled ? "border-line bg-paper/95" : "border-transparent bg-paper/90"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-paper transition-colors duration-300 ${
+        scrolled || mobileOpen ? "border-line" : "border-transparent"
       }`}
     >
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
